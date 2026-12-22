@@ -22,7 +22,7 @@ Pasos (tiempos aproximados en un PC de escritorio):
 """
 import subprocess, sys, time, argparse
 from pathlib import Path
-STEPS=['load_data','make_daily','derive','structures','universal','benchmark','robustness','statistics_deep','pooled','make_tables','make_figures','fig_pooled','make_map','stats_chapter','fig_stats_summary','validate_external']
+STEPS=['load_data','make_daily','derive','structures','universal','benchmark','robustness','statistics_deep','pooled','make_tables','make_figures','fig_pooled','make_map','stats_chapter','fig_stats_summary','validate_external','make_single']
 ap=argparse.ArgumentParser(); ap.add_argument('--from',dest='start',type=int,default=1); ap.add_argument('--only',type=int)
 a=ap.parse_args(); here=Path(__file__).resolve().parent
 for i,s in enumerate(STEPS,1):

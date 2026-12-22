@@ -6,7 +6,8 @@ Código, datos y figuras del artículo **«Modelos anidados de evapotranspiraci�
 
 > Nota: la numeración de figuras y tablas de este README es la de los archivos del repositorio; el artículo incluye una selección y las numera de otra forma.
 
-Autores: Edwin M. Pino Vargas · Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0001-7432-4364](https://orcid.org/0000-0001-7432-4364) · epinov@unjbg.edu.pe · Edgar Taya-Acosta · etayaa@unjbg.edu.pe
+Autores: Edwin M. Pino Vargas · Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0001-7432-4364](https://orcid.org/0000-0001-7432-4364) · epinov@unjbg.edu.pe  
+Edgar Taya-Acosta · Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0002-1822-5414](https://orcid.org/0000-0002-1822-5414) · etayaa@unjbg.edu.pe
 
 ## Qué hace
 
@@ -40,7 +41,7 @@ docs/DATOS.md                       diccionario de datos y supuestos
 src/                                pipeline de análisis (ver tabla)
 exploration/                        exploración de la etapa de diseño (modelos no lineales; no necesaria para el artículo)
 outputs/                            resultados numéricos (JSON) que alimentan tablas y figuras
-figures/                            Figuras 1–9 del artículo (PNG y JPG, 300 dpi)
+figures/                            Articulo_Fig1–7 (figuras del artículo) y figuras complementarias F0–F11
 ```
 
 | Paso | Script | Qué hace | Salida |
@@ -54,7 +55,7 @@ figures/                            Figuras 1–9 del artículo (PNG y JPG, 300 
 | 7 | `src/robustness.py` | resumen de robustez (Tabla 7, Fig. 5) | `rob.json` |
 | 8 | `src/statistics_deep.py` | IC bootstrap, DM, residuos, VIF, LMG, deriva | `stats.json`, `pred.pkl` |
 | 9 | `src/pooled.py` | modelo combinado y prueba de Chow | `pooled.json` |
-| 10 | `src/make_tables.py` | tablas 1–10 del manuscrito | `tabs.json` |
+| 10 | `src/make_tables.py` | tablas de resultados | `tabs.json` |
 | 11 | `src/make_figures.py` | Figuras 1–8 | `figures/F1…F8` |
 | 12 | `src/fig_pooled.py` | Figura 9 (combinado) | `figures/F9_combinado.*` |
 | 13 | `src/make_map.py` | Figura 10: mapa de ubicación (Sudamérica, sur del Perú, La Yarada–Tacna) | `figures/F0_mapa_ubicacion.*` |
@@ -64,20 +65,20 @@ figures/                            Figuras 1–9 del artículo (PNG y JPG, 300 
 
 Los geodatos del mapa están en `data/geo/` (Natural Earth, dominio público; © colaboradores de OpenStreetMap, ODbL). Las coordenadas de las estaciones (`STATIONS_XY` en `make_map.py`) son aproximadas y deben confirmarse con GPS.
 
-Correspondencia con el artículo: Fig. 1 `F1_flujo` · Fig. 2 `F2_clima` · Fig. 3 `F8_importancia` · Fig. 4 `F4_forest` ·
-Fig. 5 `F3_dispersion` · Fig. 6 `F9_combinado` · Fig. 7 `F5_robustez` · Fig. 8 `F6_residuos` · Fig. 9 `F7_deriva`.
+**Figuras del artículo:** `python src/make_single.py` (después de los pasos anteriores) genera `figures/Articulo_Fig1.png` … `Articulo_Fig7.png`, las siete figuras de un solo panel del manuscrito, a 600 dpi: 1 mapa · 2 flujo de derivación · 3 climatología de ET₀ · 4 RMSE frente a la consola · 5 M2 frente a la consola · 6 Bland–Altman de M2 · 7 deriva de sensores. Las demás figuras del repositorio son material complementario. El script usa Verdana si está instalada; si no, DejaVu Sans.
 
 ## Cómo reproducir
 
 ```bash
-git clone https://github.com/<usuario>/et-atacama-nested-models.git
+git clone https://github.com/edwinpino2023/et-atacama-nested-models.git
 cd et-atacama-nested-models
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python src/run_all.py                     # pipeline completo (≈ 20–45 min; el paso 1 lee un xlsx de 63 MB)
 # Tras una primera ejecución completa en su copia, puede repetir pasos sueltos (cada paso usa los resultados de los anteriores):
 python src/run_all.py --from 8            # reanudar desde un paso
-python src/run_all.py --only 11           # solo las figuras (requiere haber corrido antes los pasos 1-9)
+python src/make_single.py                   # figuras del artículo
+python src/run_all.py --only 11           # figuras complementarias (requiere haber corrido antes los pasos 1-9)
 ```
 
 Las semillas están fijas (`default_rng(2026)` y `default_rng(7)` para los bootstrap; `random_state=1` en el *boosting*), de modo que
