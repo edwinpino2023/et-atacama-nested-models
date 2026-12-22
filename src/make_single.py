@@ -9,7 +9,6 @@ from matplotlib import font_manager as fm
 from scipy import stats as st
 from config import *
 warnings.filterwarnings('ignore')
-import make_map as mm
 from derive import D
 FONT='Verdana' if any(f.name=='Verdana' for f in fm.fontManager.ttflist) else 'DejaVu Sans'
 plt.rcParams.update({'font.family':FONT,'font.size':10,'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,'legend.fontsize':9,'mathtext.fontset':'custom','mathtext.rm':FONT,'mathtext.it':FONT+':italic','mathtext.bf':FONT+':bold','mathtext.default':'regular','axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':800})
@@ -19,19 +18,10 @@ SN={'Y':'La Yarada (40 m)','P':'Pichones (550 m)'}
 def save(fig,n):
     fig.savefig(FIGDIR/f'{n}.png',dpi=800,bbox_inches='tight',facecolor='white'); plt.close(fig)
 
-# 1. mapa: solo el panel local
+# 1. mapa de ubicación en UTM 19S con localizadores (ver fig1_utm.py)
 def mapa():
-    src=open(mm.__file__,encoding='utf-8').read()
-    body=src[src.index('def main():'):src.index('if __name__')]
-    a=body.index('    fig = plt.figure(figsize=(7.4'); b=body.index('    # ------------------------------------------------------------ (c)')
-    head="    fig, axC = plt.subplots(figsize=(6.3, 6.0))\n    boxC = (-70.78, -70.10, -18.50, -17.86)\n"
-    body=body[:a]+head+body[b:]
-    a=body.index('    axC.set_title("(c)'); b=body.index('    scalebar(axC'); body=body[:a]+body[b:]
-    a=body.index('    axC.text(-70.30, -18.20'); b=body.index('    axC.text(-70.62'); body=body[:a]+body[b:]
-    body=body.replace('dpi=600','dpi=800')
-    body=body.replace('fig.text(0.045, 0.012,','fig.text(0.08, 0.005,').replace('F0_mapa_ubicacion','Articulo_Fig1')
-    ns=dict(mm.__dict__); ns['plt']=plt; exec(body,ns)
-    plt.rcParams['font.family']=FONT; ns['main']()
+    import fig1_utm
+    fig1_utm.main(FONT)
 
 # 3. climatología de ET0
 def clima():

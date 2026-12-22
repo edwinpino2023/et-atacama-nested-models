@@ -67,7 +67,7 @@ Los geodatos del mapa están en `data/geo/` (Natural Earth, dominio público; ©
 
 **Reproducibilidad:** con scikit-learn 1.9.1, numpy 2.5.3 y pandas 3.0.5, los resultados de M1, M2 y M3 coinciden con los publicados; los del modelo híbrido M3-H pueden variar en el tercer decimal.
 
-**Figuras del artículo:** `python src/make_single.py` (después de los pasos anteriores) genera `figures/Articulo_Fig1.png` … `Articulo_Fig7.png`, las siete figuras de un solo panel del manuscrito, a 600 dpi: 1 mapa · 2 flujo de derivación · 3 climatología de ET₀ · 4 RMSE frente a la consola · 5 M2 frente a la consola · 6 Bland–Altman de M2 · 7 deriva de sensores. Las demás figuras del repositorio son material complementario. El script usa Verdana si está instalada; si no, DejaVu Sans.
+**Figuras del artículo:** `python src/make_single.py` (después de los pasos anteriores) genera `figures/Articulo_Fig1.png` … `Articulo_Fig7.png`, las siete figuras de un solo panel del manuscrito, a 600 dpi: 1 mapa de ubicación en UTM 19S con localizadores (`src/fig1_utm.py`) · 2 flujo de derivación · 3 climatología de ET₀ · 4 RMSE frente a la consola · 5 M2 frente a la consola · 6 Bland–Altman de M2 · 7 deriva de sensores. Las demás figuras del repositorio son material complementario. El script usa Verdana si está instalada; si no, DejaVu Sans.
 
 ## Cómo reproducir
 
