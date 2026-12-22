@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Autor: Dr. Edwin M. Pino Vargas (UNJBG, Tacna, Peru) | ORCID 0000-0001-7432-4364 | epinov@unjbg.edu.pe
+Autor: Edwin Pino-Vargas (UNJBG, Tacna, Peru) | ORCID 0000-0001-7432-4364 | epinov@unjbg.edu.pe
 Figura-resumen compacta del analisis estadistico de los datos originales (ambas estaciones).
 Requiere haber ejecutado stats_chapter.py. Salida: figures/F10_estadistica_resumen.png
 """

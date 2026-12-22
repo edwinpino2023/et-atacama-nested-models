@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Autor: Dr. Edwin M. Pino Vargas (UNJBG, Tacna, Peru)
+Autor: Edwin Pino-Vargas (UNJBG, Tacna, Peru)
        ORCID 0000-0001-7432-4364 | epinov@unjbg.edu.pe
 
 Contraste externo de los modelos M1, M2 y M3 con la informacion publicada en

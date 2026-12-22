@@ -3,16 +3,16 @@ message: "Si usa este código o estos datos, cítelos así."
 title: "Código y datos: modelos anidados de evapotranspiración de referencia derivados de datos en el desierto de Atacama (La Yarada y Pichones, Tacna, Perú)"
 type: software
 authors:
-  - family-names: "Pino Vargas"
-    given-names: "Edwin M."
+  - family-names: "Pino-Vargas"
+    given-names: "Edwin"
     orcid: "https://orcid.org/0000-0001-7432-4364"
     email: "epinov@unjbg.edu.pe"
-    affiliation: "Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú"
+    affiliation: "Departamento de Ingeniería Civil, Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú"
   - family-names: "Taya-Acosta"
     given-names: "Edgar"
     orcid: "https://orcid.org/0000-0002-1822-5414"
     email: "etayaa@unjbg.edu.pe"
-    affiliation: "Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú"
+    affiliation: "Departamento Académico de Ingeniería en Informática y Sistemas, Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú"
 license: MIT
 repository-code: "https://github.com/edwinpino2023/et-atacama-nested-models"
 keywords: [evapotranspiración de referencia, FAO-56 Penman-Monteith, zonas áridas, desierto de Atacama, validación cruzada]

@@ -1,4 +1,4 @@
-# Autor: Edwin M. Pino Vargas · Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú
+# Autor: Edwin Pino-Vargas · Universidad Nacional Jorge Basadre Grohmann, Tacna, Perú
 # ORCID: https://orcid.org/0000-0001-7432-4364 · epinov@unjbg.edu.pe
 # Proyecto: Modelos anidados de evapotranspiración de referencia derivados de datos en el desierto de Atacama
 # Licencia: MIT

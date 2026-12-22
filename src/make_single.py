@@ -1,5 +1,5 @@
 # Figuras de un solo panel (normas de Tecnología y ciencias del agua).
-# Autor: Edwin M. Pino Vargas · Licencia: MIT
+# Autor: Edwin Pino-Vargas · Licencia: MIT
 # Usa Verdana si está instalada; si no, DejaVu Sans.
 import json, pickle, math, warnings, sys
 import numpy as np
@@ -12,12 +12,12 @@ warnings.filterwarnings('ignore')
 import make_map as mm
 from derive import D
 FONT='Verdana' if any(f.name=='Verdana' for f in fm.fontManager.ttflist) else 'DejaVu Sans'
-plt.rcParams.update({'font.family':FONT,'font.size':10,'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,'legend.fontsize':9,'axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':600})
+plt.rcParams.update({'font.family':FONT,'font.size':10,'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,'legend.fontsize':9,'mathtext.fontset':'custom','mathtext.rm':FONT,'mathtext.it':FONT+':italic','mathtext.bf':FONT+':bold','mathtext.default':'regular','axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':800})
 BL='#0072B2';VM='#D55E00';GR='#009E73';GY='#6B7780'
 S=json.load(open(OUTDIR/'stats.json')); PRED=pickle.load(open(OUTDIR/'pred.pkl','rb')); OUT=S['OUT']
 SN={'Y':'La Yarada (40 m)','P':'Pichones (550 m)'}
 def save(fig,n):
-    fig.savefig(FIGDIR/f'{n}.png',dpi=600,bbox_inches='tight',facecolor='white'); plt.close(fig)
+    fig.savefig(FIGDIR/f'{n}.png',dpi=800,bbox_inches='tight',facecolor='white'); plt.close(fig)
 
 # 1. mapa: solo el panel local
 def mapa():
@@ -28,6 +28,7 @@ def mapa():
     body=body[:a]+head+body[b:]
     a=body.index('    axC.set_title("(c)'); b=body.index('    scalebar(axC'); body=body[:a]+body[b:]
     a=body.index('    axC.text(-70.30, -18.20'); b=body.index('    axC.text(-70.62'); body=body[:a]+body[b:]
+    body=body.replace('dpi=600','dpi=800')
     body=body.replace('fig.text(0.045, 0.012,','fig.text(0.08, 0.005,').replace('F0_mapa_ubicacion','Articulo_Fig1')
     ns=dict(mm.__dict__); ns['plt']=plt; exec(body,ns)
     plt.rcParams['font.family']=FONT; ns['main']()

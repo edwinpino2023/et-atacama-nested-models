@@ -6,8 +6,8 @@ Código, datos y figuras del artículo **«Modelos anidados de evapotranspiraci�
 
 > Nota: la numeración de figuras y tablas de este README es la de los archivos del repositorio; el artículo incluye una selección y las numera de otra forma.
 
-Autores: Edwin M. Pino Vargas · Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0001-7432-4364](https://orcid.org/0000-0001-7432-4364) · epinov@unjbg.edu.pe  
-Edgar Taya-Acosta · Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0002-1822-5414](https://orcid.org/0000-0002-1822-5414) · etayaa@unjbg.edu.pe
+Autores: Edwin Pino-Vargas · Departamento de Ingeniería Civil, Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0001-7432-4364](https://orcid.org/0000-0001-7432-4364) · epinov@unjbg.edu.pe  
+Edgar Taya-Acosta · Departamento Académico de Ingeniería en Informática y Sistemas, Universidad Nacional Jorge Basadre Grohmann · [ORCID 0000-0002-1822-5414](https://orcid.org/0000-0002-1822-5414) · etayaa@unjbg.edu.pe
 
 ## Qué hace
 
@@ -64,6 +64,8 @@ figures/                            Articulo_Fig1–7 (figuras del artículo) y 
 | 16 | `src/validate_external.py` | Contraste con METRIC (Machaca-Pillaca et al., 2022; Huanuqueño-Murillo et al., 2025) | `outputs/validation_external.json`, `figures/F11_validacion_externa.*` |
 
 Los geodatos del mapa están en `data/geo/` (Natural Earth, dominio público; © colaboradores de OpenStreetMap, ODbL). Las coordenadas de las estaciones (`STATIONS_XY` en `make_map.py`) son aproximadas y deben confirmarse con GPS.
+
+**Reproducibilidad:** con scikit-learn 1.9.1, numpy 2.5.3 y pandas 3.0.5, los resultados de M1, M2 y M3 coinciden con los publicados; los del modelo híbrido M3-H pueden variar en el tercer decimal.
 
 **Figuras del artículo:** `python src/make_single.py` (después de los pasos anteriores) genera `figures/Articulo_Fig1.png` … `Articulo_Fig7.png`, las siete figuras de un solo panel del manuscrito, a 600 dpi: 1 mapa · 2 flujo de derivación · 3 climatología de ET₀ · 4 RMSE frente a la consola · 5 M2 frente a la consola · 6 Bland–Altman de M2 · 7 deriva de sensores. Las demás figuras del repositorio son material complementario. El script usa Verdana si está instalada; si no, DejaVu Sans.
 
