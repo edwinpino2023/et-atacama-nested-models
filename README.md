@@ -37,6 +37,7 @@ Kendall, pendiente de Sen y Pettitt para la deriva · sensibilidad a la deriva d
 ```
 data/raw/datos_estacion.xlsx        datos originales, 30 min, ambas estaciones
 data/processed/daily_*.csv          datos diarios con control de calidad y ET₀ FAO-56 PM
+data/raw/SENAMHI_*.csv              datos diarios del SENAMHI, estaciones 000899 y 000901 (2017–2026)
 docs/DATOS.md                       diccionario de datos y supuestos
 src/                                pipeline de análisis (ver tabla)
 exploration/                        exploración de la etapa de diseño (modelos no lineales; no necesaria para el artículo)
@@ -62,6 +63,13 @@ figures/                            Articulo_Fig1–7 (figuras del artículo) y 
 | 14 | `src/stats_chapter.py` | Capítulo de análisis estadístico de los datos originales (QC, atípicos, distribuciones, homogeneidad, tendencias) | `outputs/stats_chapter.json`, `figures/F10_estadistica_*` |
 | 15 | `src/fig_stats_summary.py` | Figura 12: resumen estadístico compacto de ambas estaciones | `figures/F10_estadistica_resumen.png` |
 | 16 | `src/validate_external.py` | Contraste con METRIC (Machaca-Pillaca et al., 2022; Huanuqueño-Murillo et al., 2025) | `outputs/validation_external.json`, `figures/F11_validacion_externa.*` |
+
+**Análisis complementarios** (se ejecutan aparte de `run_all.py`):
+
+- `python src/sensibilidad_deriva.py`: sensibilidad de M2 y M3 al período de calibración en La Yarada.
+- `python src/contraste_senamhi.py data/raw/SENAMHI_Yarada_Basadre_2017_2026.csv`: contraste de las temperaturas de Pichones con la estación MAP Jorge Basadre del SENAMHI.
+
+**Datos del SENAMHI:** fuente: Servicio Nacional de Meteorología e Hidrología del Perú, https://observatorio.senamhi.gob.pe/investigadores/datos (descargados el 22 de diciembre de 2026). Se publican sin control de calidad. El CSV une las descargas; `S/D` (sin dato) queda vacío y la precipitación en trazas (`T`) queda como 0. Las columnas `ET0_M1` (M1 combinado, mm d⁻¹) y `nota` (datos dudosos) se añadieron en este estudio.
 
 Los geodatos del mapa están en `data/geo/` (Natural Earth, dominio público; © colaboradores de OpenStreetMap, ODbL). Las coordenadas de las estaciones (`STATIONS_XY` en `make_map.py`) son aproximadas y deben confirmarse con GPS.
 
